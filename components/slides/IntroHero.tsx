@@ -7,11 +7,19 @@ export default function IntroHero() {
   const { goNext } = useDeck();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [isVideoActive, setIsVideoActive] = useState(false);
 
   const handleMuteToggle = () => {
     if (videoRef.current) {
       videoRef.current.muted = !videoRef.current.muted;
       setIsMuted(!isMuted);
+    }
+  };
+
+  const handlePlayVideo = () => {
+    setIsVideoActive(true);
+    if (videoRef.current) {
+      videoRef.current.play();
     }
   };
 
@@ -22,28 +30,52 @@ export default function IntroHero() {
         <video
           ref={videoRef}
           src="/intro.mp4"
-          autoPlay
+          autoPlay={isVideoActive}
           muted={isMuted}
           loop
           playsInline
+          poster="/intro-poster.jpg"
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           style={{ transform: 'scale(1.15)', transformOrigin: 'center' }}
         />
       </div>
 
-      {/* Mute Button */}
-      <button
-        onClick={handleMuteToggle}
-        data-hover
-        className="fixed bottom-28 right-14 z-[150] p-2 rounded-full bg-gold/30 border border-gold/60 hover:bg-gold/50 hover:border-gold/80 hover:shadow-lg hover:shadow-gold/40 transition-all"
-        title={isMuted ? 'Unmute' : 'Mute'}
-      >
-        {isMuted ? (
-          <VolumeX size={20} className="text-pearl" />
-        ) : (
-          <Volume2 size={20} className="text-pearl" />
-        )}
-      </button>
+      {/* Enter Button Overlay (shows until user clicks) */}
+      {!isVideoActive && (
+        <button
+          onClick={handlePlayVideo}
+          data-hover
+          className="absolute inset-0 z-[50] flex items-center justify-center group"
+          title="Enter presentation"
+        >
+          <div className="flex flex-col items-center gap-6">
+            <div className="w-px h-12 bg-gradient-to-b from-transparent via-gold to-transparent opacity-60" />
+            <div className="text-center">
+              <p className="font-mono text-[9px] tracking-widest uppercase text-mist mb-4 opacity-70">Press to</p>
+              <p className="font-display text-4xl text-gold font-light group-hover:text-pearl transition-colors duration-300">
+                ENTER
+              </p>
+            </div>
+            <div className="w-px h-12 bg-gradient-to-b from-transparent via-gold to-transparent opacity-60" />
+          </div>
+        </button>
+      )}
+
+      {/* Mute Button (only shows when video is active) */}
+      {isVideoActive && (
+        <button
+          onClick={handleMuteToggle}
+          data-hover
+          className="fixed bottom-28 right-14 z-[150] p-2 rounded-full bg-gold/30 border border-gold/60 hover:bg-gold/50 hover:border-gold/80 hover:shadow-lg hover:shadow-gold/40 transition-all"
+          title={isMuted ? 'Unmute' : 'Mute'}
+        >
+          {isMuted ? (
+            <VolumeX size={20} className="text-pearl" />
+          ) : (
+            <Volume2 size={20} className="text-pearl" />
+          )}
+        </button>
+      )}
 
       {/* Layered overlays */}
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-obsidian/90 via-obsidian/50 to-obsidian/20" />
