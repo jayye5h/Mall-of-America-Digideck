@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 export function EntHero() {
   return (
@@ -97,12 +98,16 @@ export function EntAttractions() {
               style={{
                 animationDelay: `${i * 0.1}s`,
                 borderColor: `${color}22`,
-                backgroundImage: `linear-gradient(135deg, rgba(8, 8, 10, 0.92) 0%, rgba(8, 8, 10, 0.85) 100%), url('${image}')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
               }}
             >
-              <div className="absolute inset-0 z-0" />
+              <Image
+                src={image}
+                alt={name}
+                fill
+                className="absolute inset-0 object-cover"
+                style={{ zIndex: 0 }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[rgba(8,8,10,0.92)] to-[rgba(8,8,10,0.85)] z-[0.5]" />
               <div className="relative z-[1]">
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-[9px] tracking-widest text-mist">{n}</span>

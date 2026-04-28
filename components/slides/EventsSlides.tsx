@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { Mic2, ShoppingBag, Building2, Star, ArrowRight } from 'lucide-react';
 
 export function EventsHero() {
@@ -91,16 +92,20 @@ export function EventsVenues() {
                 }`}
               style={{
                 animationDelay: `${0.1 + i * 0.1}s`,
-                ...(i < 2 && image
-                  ? {
-                    backgroundImage: `linear-gradient(135deg, rgba(8, 8, 12, 0.75) 0%, rgba(8, 8, 12, 0.7) 100%), url('${image}')`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                  }
-                  : {}),
               }}
             >
-              {i < 2 && <div className="absolute inset-0 z-0" />}
+              {i < 2 && image && (
+                <>
+                  <Image
+                    src={image}
+                    alt={name}
+                    fill
+                    className="absolute inset-0 object-cover"
+                    style={{ zIndex: 0 }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[rgba(8,8,12,0.75)] to-[rgba(8,8,12,0.7)] z-[0.5]" />
+                </>
+              )}
               <div className={i < 2 ? 'relative z-[1] h-full flex flex-col' : ''}>
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <p className="font-display text-lg font-medium text-pearl leading-snug" style={i < 2 ? { textShadow: '0 2px 8px rgba(0,0,0,0.8)' } : {}}>{name}</p>
